@@ -31,6 +31,11 @@ Two apps are included: `hello-panel` (a `ui` app, no server) and `issue-echo` (a
    Put the printed base64 value into `repository.config.json` as `publicKey`, and set your own `id`, `name`,
    `maintainer` and a key `id` such as `myname-2026`. The key in this example is a demo key whose private half does
    not exist: this repository can be verified but nobody can sign new releases for it. Replace it.
+
+   The two demo releases in `releases/` and `repository.json` are signed with that demo key, so after you swap the
+   key `npm run verify` fails with "signature does not verify". Delete them and let the build make them again with
+   your key: `rm -rf repository.json releases`. (Do this before your first real release; a published version is
+   never rebuilt, so later it would mean a new version number.)
    On macOS the system `openssl` may lack Ed25519; use Homebrew's, or Node: `crypto.generateKeyPairSync('ed25519')`.
 3. **Add your app** as `apps/<name>/` with a `manifest.json` ([manifest reference](../work-extension-sdk/docs/manifest.md)).
    Pick an `id` you own, such as `com.yourname.tracker`. It can never change.

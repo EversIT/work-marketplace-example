@@ -1,0 +1,48 @@
+# Publishes what is committed. Releases are built and signed on your machine (or another place that holds the
+# key), committed, and only then published here: the CI never needs the signing key.
+name: Publish repository
+
+on:
+  push:
+    tags: ['v*']
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: EversIT/work-extension-sdk
+          path: work-extension-sdk
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-audit --no-fund
+      - name: Verify
+        env:
+          WORK_EXT_SCHEMAS: ${{ github.workspace }}/work-extension-sdk/schemas
+        run: npm run verify
+      - name: Collect the files to serve
+        run: |
+          mkdir site
+          cp repository.json site/
+          cp -r releases apps site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: site
+      - id: deploy
+        uses: actions/deploy-pages@v4

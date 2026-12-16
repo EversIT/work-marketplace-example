@@ -1,0 +1,6 @@
+node_modules/
+# Signing keys never go into the repository.
+*.pem
+*.key
+.env
+.DS_Store

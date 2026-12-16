@@ -1,0 +1,81 @@
+{
+  "$schema": "https://eversit.github.io/work-extension-sdk/schemas/repository.schema.json",
+  "schemaVersion": 1,
+  "id": "example",
+  "name": "Example repository",
+  "description": "A repository to copy. The key below is a throwaway demo key whose private half was discarded; make your own.",
+  "homepage": "https://example.com/work-apps",
+  "maintainer": {
+    "name": "Example",
+    "contact": "security@example.com"
+  },
+  "updated": "2026-12-15T11:54:42.598Z",
+  "keys": [
+    {
+      "id": "example-demo-2026",
+      "alg": "ed25519",
+      "publicKey": "mKPFYWVFaPow+nM3J1iBK8iE0fVwQKklM+8MbPGYEI8=",
+      "status": "active"
+    }
+  ],
+  "extensions": [
+    {
+      "id": "com.example.hello-panel",
+      "name": "Hello panel",
+      "summary": "Shows a greeting and the issue key on every issue.",
+      "icon": "apps/hello-panel/icon.svg",
+      "categories": [
+        "developer-tools"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "channel": "stable",
+          "url": "releases/com.example.hello-panel-1.0.0.workext",
+          "sha256": "563f34dde02e3b7f31a9ce41bc1ef1243c4982a7fc0a3e0340b0d061e77063ec",
+          "size": 3796,
+          "signature": {
+            "keyId": "example-demo-2026",
+            "value": "pmW3u4HEh7k5GpZLrZFQ5IzImAb+w+mnW4uEhOA7l2eAtA8/kn6ACvHFC2JYhQ8xPdFkZSfduKFU6+lcZ18uAg=="
+          },
+          "published": "2026-12-15T11:54:42.575Z",
+          "compatibility": ">=0.1.0",
+          "scopes": [
+            "ui:contribute",
+            "read:issue",
+            "storage:own"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "com.example.issue-echo",
+      "name": "Issue echo",
+      "summary": "Receives issue events and posts them to your own endpoint. Example of an HTTP app.",
+      "icon": "apps/issue-echo/icon.svg",
+      "categories": [
+        "integration"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "channel": "stable",
+          "url": "releases/com.example.issue-echo-1.0.0.workext",
+          "sha256": "5882cea3040e5ba0090b1eec3f37fe82cc0b027d3e8e8ee119aef380185cbe16",
+          "size": 1633,
+          "signature": {
+            "keyId": "example-demo-2026",
+            "value": "ABECMBpAc1TXmJVVrfPKySZkIlzoMGxNQji9KFCKSkaqiz1T+uwp1U5Cpy1EpViGcQ7z/BaTKqzmO7EOTcmZCg=="
+          },
+          "published": "2026-12-15T11:54:42.598Z",
+          "compatibility": ">=0.1.0",
+          "scopes": [
+            "events:receive",
+            "read:issue"
+          ]
+        }
+      ]
+    }
+  ],
+  "revoked": []
+}

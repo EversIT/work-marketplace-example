@@ -1,0 +1,29 @@
+{
+  "$schema": "https://eversit.github.io/work-extension-sdk/schemas/manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "com.example.issue-echo",
+  "name": "Issue echo",
+  "version": "1.0.0",
+  "description": "Receives issue events and posts them to your own endpoint. Example of an HTTP app.",
+  "author": { "name": "Example" },
+  "license": "MIT",
+  "icon": "icon.svg",
+  "categories": ["integration"],
+  "compatibility": { "work": ">=0.1.0" },
+  "runtime": {
+    "type": "http",
+    "http": {
+      "baseUrl": "{{settings.url}}",
+      "lifecycle": { "installed": "/lifecycle/installed", "uninstalled": "/lifecycle/uninstalled" },
+      "eventsPath": "/events"
+    }
+  },
+  "scopes": [
+    { "scope": "events:receive", "reason": "Sends issue events to the server you configure." },
+    { "scope": "read:issue", "reason": "Includes the issue's title and key in the event." }
+  ],
+  "contributes": { "events": ["issue.created", "issue.updated", "issue.stage_changed"] },
+  "settings": [
+    { "key": "url", "label": "Address of your server", "type": "url", "required": true, "help": "work will call this address with signed requests." }
+  ]
+}

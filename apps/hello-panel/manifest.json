@@ -1,0 +1,24 @@
+{
+  "$schema": "https://eversit.github.io/work-extension-sdk/schemas/manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "com.example.hello-panel",
+  "name": "Hello panel",
+  "version": "1.0.0",
+  "description": { "en": "Shows a greeting and the issue key on every issue.", "de": "Zeigt auf jedem Vorgang einen Gruß und den Vorgangsschlüssel." },
+  "author": { "name": "Example" },
+  "license": "MIT",
+  "icon": "icon.svg",
+  "categories": ["developer-tools"],
+  "compatibility": { "work": ">=0.1.0" },
+  "runtime": { "type": "ui", "ui": {} },
+  "scopes": [
+    { "scope": "ui:contribute", "reason": { "en": "Adds a panel to the issue view.", "de": "Fügt der Vorgangsansicht ein Panel hinzu." } },
+    { "scope": "read:issue", "reason": { "en": "Reads the key of the issue it is shown on.", "de": "Liest den Schlüssel des Vorgangs, auf dem es angezeigt wird." } },
+    { "scope": "storage:own", "reason": { "en": "Remembers the greeting you chose.", "de": "Merkt sich den gewählten Gruß." } }
+  ],
+  "contributes": {
+    "issuePanels": [{ "id": "hello", "title": { "en": "Hello", "de": "Hallo" }, "icon": "icon.svg", "entry": "ui/panel.html", "height": 120 }]
+  },
+  "storage": { "quotaKiB": 16 },
+  "dataOnUninstall": "ask"
+}

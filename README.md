@@ -15,7 +15,12 @@ scripts/verify.mjs       check the result the way an instance does
 .github/workflows/       builds on every tag and publishes with GitHub Pages
 ```
 
-Two apps are included: `hello-panel` (a `ui` app, no server) and `issue-echo` (an `http` app).
+Three apps are included: `hello-panel` (a `ui` app with an issue panel, no server), `ui-kit` (a page with every
+component of the SDK's UI kit) and `issue-echo` (an `http` app). The two with pages look like work because they
+ship the kit: `npm run sync-ui` copies it from `work-extension-sdk` into each app's `ui/` folder.
+
+The committed releases are older than the sources of `hello-panel` and do not include `ui-kit` yet: releases
+are signed, and the demo key cannot sign new ones. Build with your own key (below) to get them.
 
 ## Make your own repository
 

@@ -6,7 +6,8 @@
   "description": "Example repository of apps for work. Copy it to make your own.",
   "scripts": {
     "build": "node scripts/build.mjs",
-    "verify": "node scripts/verify.mjs"
+    "verify": "node scripts/verify.mjs",
+    "sync-ui": "node scripts/sync-ui.mjs"
   },
   "devDependencies": {
     "ajv": "^8.17.1",

@@ -2,7 +2,7 @@
 import { createHash, createPublicKey } from 'node:crypto';
 import { readFileSync, existsSync } from 'node:fs';
 import { execFileSync } from 'node:child_process';
-import { dirname, join, resolve } from 'node:path';
+import { basename, dirname, join, resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 
@@ -57,7 +57,11 @@ export function publicKeyFromRaw(b64) {
 export function manifestOf(packagePath) {
   for (const name of ['manifest.json', './manifest.json']) {
     try {
-      const out = execFileSync('tar', ['-xzOf', packagePath, name], { stdio: ['ignore', 'pipe', 'ignore'] });
+      // The bare file name: GNU tar reads "C:\..." after -f as a file on the machine "C".
+      const out = execFileSync('tar', ['-xzOf', basename(packagePath), name], {
+        cwd: dirname(packagePath),
+        stdio: ['ignore', 'pipe', 'ignore'],
+      });
       return JSON.parse(out.toString('utf8'));
     } catch {
       /* try the next spelling */

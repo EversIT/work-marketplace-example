@@ -19,8 +19,8 @@ Three apps are included: `hello-panel` (a `ui` app with an issue panel, no serve
 component of the SDK's UI kit) and `issue-echo` (an `http` app). The two with pages look like work because they
 ship the kit: `npm run sync-ui` copies it from `work-extension-sdk` into each app's `ui/` folder.
 
-The committed releases are older than the sources of `hello-panel` and do not include `ui-kit` yet: releases
-are signed, and the demo key cannot sign new ones. Build with your own key (below) to get them.
+The demo key has been rotated once: the first releases are signed with the retired key, the newer ones with
+`example-2026-12`. Both stay in `repository.config.json`, which is how a rotation looks.
 
 ## Make your own repository
 
@@ -34,10 +34,11 @@ are signed, and the demo key cannot sign new ones. Build with your own key (belo
    ```
 
    Put the printed base64 value into `repository.config.json` as `publicKey`, and set your own `id`, `name`,
-   `maintainer` and a key `id` such as `myname-2026`. The key in this example is a demo key whose private half does
-   not exist: this repository can be verified but nobody can sign new releases for it. Replace it.
+   `maintainer` and a key `id` such as `myname-2026`. The keys in this example belong to its maintainer, who keeps the private half
+   outside the repository: you can verify the repository, but only they can sign new releases for it. Replace them
+   with yours.
 
-   The two demo releases in `releases/` and `repository.json` are signed with that demo key, so after you swap the
+   The releases in `releases/` and `repository.json` are signed with those keys, so after you swap the
    key `npm run verify` fails with "signature does not verify". Delete them and let the build make them again with
    your key: `rm -rf repository.json releases`. (Do this before your first real release; a published version is
    never rebuilt, so later it would mean a new version number.)

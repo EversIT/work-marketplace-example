@@ -3,18 +3,24 @@
   "schemaVersion": 1,
   "id": "example",
   "name": "Example repository",
-  "description": "A repository to copy. The key below is a throwaway demo key whose private half was discarded; make your own.",
+  "description": "A repository to copy. The key below belongs to this example; make your own.",
   "homepage": "https://example.com/work-apps",
   "maintainer": {
     "name": "Example",
     "contact": "security@example.com"
   },
-  "updated": "2026-12-15T11:54:42.598Z",
+  "updated": "2026-12-19T18:57:08.339Z",
   "keys": [
     {
       "id": "example-demo-2026",
       "alg": "ed25519",
       "publicKey": "mKPFYWVFaPow+nM3J1iBK8iE0fVwQKklM+8MbPGYEI8=",
+      "status": "retired"
+    },
+    {
+      "id": "example-2026-12",
+      "alg": "ed25519",
+      "publicKey": "8NWmmGDhD4PjVrrhbTk8+/JWSurG7DKE4/XNFOvQVRI=",
       "status": "active"
     }
   ],
@@ -28,6 +34,24 @@
         "developer-tools"
       ],
       "releases": [
+        {
+          "version": "1.1.0",
+          "channel": "stable",
+          "url": "releases/com.example.hello-panel-1.1.0.workext",
+          "sha256": "27d34d206d04ae4517018b65db0a24d031ab7f6c62a54fc321821482a662adf6",
+          "size": 57410,
+          "signature": {
+            "keyId": "example-2026-12",
+            "value": "Ofk/Qz3IKmZbckjs2siRujwv2f2mF/1E4/GxaCjh0kranwDzve5tB+0X7VkdFeo4LApTF+mZ/IzCr2HGrPlvCg=="
+          },
+          "published": "2026-12-19T18:57:08.202Z",
+          "compatibility": ">=0.1.0",
+          "scopes": [
+            "ui:contribute",
+            "read:issue",
+            "storage:own"
+          ]
+        },
         {
           "version": "1.0.0",
           "channel": "stable",
@@ -72,6 +96,33 @@
           "scopes": [
             "events:receive",
             "read:issue"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "com.example.ui-kit",
+      "name": "UI kit",
+      "summary": "Every component of the UI kit on one page, to copy from.",
+      "icon": "apps/ui-kit/icon.svg",
+      "categories": [
+        "developer-tools"
+      ],
+      "releases": [
+        {
+          "version": "1.0.0",
+          "channel": "stable",
+          "url": "releases/com.example.ui-kit-1.0.0.workext",
+          "sha256": "d08a0185a2546b760d06000d15306f4503177eda908823e902a93082b1cb5fd5",
+          "size": 57452,
+          "signature": {
+            "keyId": "example-2026-12",
+            "value": "cU33VmOnl9x13AWeRJ5bhSKlRohzgZOVuj1T2Vrvi7IMU32emoi6EC0hnoebm9XSQae9zsXbYJ++bvPrBgq6Cg=="
+          },
+          "published": "2026-12-19T18:57:08.339Z",
+          "compatibility": ">=0.1.0",
+          "scopes": [
+            "ui:contribute"
           ]
         }
       ]

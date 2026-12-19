@@ -1,7 +1,7 @@
 {
   "id": "example",
   "name": "Example repository",
-  "description": "A repository to copy. The key below is a throwaway demo key whose private half was discarded; make your own.",
+  "description": "A repository to copy. The key below belongs to this example; make your own.",
   "homepage": "https://example.com/work-apps",
   "maintainer": {
     "name": "Example",
@@ -12,6 +12,12 @@
       "id": "example-demo-2026",
       "alg": "ed25519",
       "publicKey": "mKPFYWVFaPow+nM3J1iBK8iE0fVwQKklM+8MbPGYEI8=",
+      "status": "retired"
+    },
+    {
+      "id": "example-2026-12",
+      "alg": "ed25519",
+      "publicKey": "8NWmmGDhD4PjVrrhbTk8+/JWSurG7DKE4/XNFOvQVRI=",
       "status": "active"
     }
   ],

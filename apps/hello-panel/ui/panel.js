@@ -1,24 +1,46 @@
-// bridge.js is copied from work-extension-sdk/bridge/bridge.js; see docs/bridge.md.
+// bridge.js, work-ui.js and work-ui.css come from work-extension-sdk (npm run sync-ui); see its docs/ui.md.
 // This file is a separate script because the page's policy allows scripts from the package only, never inline ones.
 import { connect } from './bridge.js';
+import * as ui from './work-ui.js';
 
-const msg = document.getElementById('msg');
-const save = document.getElementById('save');
+const TEXTS = {
+  en: { hello: 'Hello', from: 'from', label: 'Your greeting', save: 'Save', saved: 'Saved' },
+  de: { hello: 'Hallo', from: 'von', label: 'Dein Gruß', save: 'Speichern', saved: 'Gespeichert' },
+};
+
 try {
   const bridge = await connect();
-  const ctx = await bridge.context();
-  const saved = await bridge.storage.get('greeting', 'user');
-  // textContent, never innerHTML: values from work are data, not markup.
-  msg.textContent = `${saved?.value ?? 'Hello'} from ${ctx.issue.key}, ${ctx.user.displayName}!`;
-  save.hidden = false;
-  save.addEventListener('click', async () => {
-    await bridge.storage.set('greeting', 'user', 'Hello again');
-    await bridge.toast('success', 'Saved');
+  const context = await ui.mount(bridge);
+  const t = TEXTS[context.locale.slice(0, 2)] ?? TEXTS.en;
+  const stored = await bridge.storage.get('greeting', 'user');
+  let greeting = stored?.value ?? t.hello;
+  let issue = context.issue.key;
+
+  const line = ui.text('');
+  const show = () => (line.textContent = `${greeting} ${t.from} ${issue}, ${context.user.displayName}!`);
+  show();
+  const field = ui.textField({ label: t.label, value: greeting });
+  const save = ui.button({
+    label: t.save,
+    size: 'sm',
+    onClick: async () => {
+      try {
+        await bridge.storage.set('greeting', 'user', field.value);
+        greeting = field.value;
+        show();
+        await bridge.toast('success', t.saved);
+      } catch (error) {
+        await bridge.toast('error', error.message);
+      }
+    },
   });
-  bridge.on('context.changed', (c) => { msg.textContent = `Now on ${c.issue.key}`; });
-  bridge.on('theme.changed', ({ mode }) => { document.documentElement.dataset.theme = mode; });
+  document.body.append(ui.stack(line, field, ui.row(save)));
+  bridge.on('context.changed', (next) => {
+    issue = next.issue.key;
+    show();
+  });
   bridge.ready();
-  await bridge.resize(document.body.scrollHeight + 24);
-} catch (err) {
-  msg.textContent = err.message;
+} catch (error) {
+  ui.applyTheme();
+  document.body.append(ui.alert({ status: 'danger', title: error.message }));
 }

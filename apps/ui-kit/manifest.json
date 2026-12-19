@@ -1,0 +1,49 @@
+{
+  "$schema": "https://eversit.github.io/work-extension-sdk/schemas/manifest.schema.json",
+  "schemaVersion": 1,
+  "id": "com.example.ui-kit",
+  "name": "UI kit",
+  "version": "1.0.0",
+  "description": {
+    "en": "Every component of the UI kit on one page, to copy from.",
+    "de": "Alle Bausteine des UI-Kits auf einer Seite, zum Abschauen."
+  },
+  "author": {
+    "name": "Example"
+  },
+  "license": "MIT",
+  "icon": "icon.svg",
+  "categories": [
+    "developer-tools"
+  ],
+  "compatibility": {
+    "work": ">=0.1.0"
+  },
+  "runtime": {
+    "type": "ui",
+    "ui": {}
+  },
+  "scopes": [
+    {
+      "scope": "ui:contribute",
+      "reason": {
+        "en": "Adds a page to the app switcher.",
+        "de": "Fügt dem App-Umschalter eine Seite hinzu."
+      }
+    }
+  ],
+  "contributes": {
+    "userPages": [
+      {
+        "id": "gallery",
+        "title": {
+          "en": "UI kit",
+          "de": "UI-Kit"
+        },
+        "icon": "icon.svg",
+        "entry": "ui/gallery.html",
+        "height": 1200
+      }
+    ]
+  }
+}

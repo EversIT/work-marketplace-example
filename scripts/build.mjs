@@ -49,7 +49,9 @@ for (const dir of readdirSync(join(root, 'apps')).sort()) {
     const file = `${manifest.id}-${manifest.version}.workext`;
     const out = join(root, 'releases', file);
     // COPYFILE_DISABLE keeps macOS from adding ._ files to the archive.
-    execFileSync('tar', ['-czf', out, '-C', appDir, '--exclude', '.DS_Store', '.'], {
+    // A path relative to the root after -f: GNU tar reads "C:\..." as a file on the machine "C".
+    execFileSync('tar', ['-czf', `releases/${file}`, '-C', appDir, '--exclude', '.DS_Store', '.'], {
+      cwd: root,
       env: { ...process.env, COPYFILE_DISABLE: '1' },
     });
     const bytes = readFileSync(out);

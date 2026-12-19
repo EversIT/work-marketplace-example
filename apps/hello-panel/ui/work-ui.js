@@ -77,7 +77,7 @@ export function applyTheme({ mode, accent } = {}, doc = document) {
 export function autoResize(bridge, element = document.body) {
   let last = 0;
   const observer = new ResizeObserver(() => {
-    // 2px for the frame's border.
+    // 2px of slack for a work that draws a border around the frame.
     const height = Math.ceil(element.getBoundingClientRect().height) + 2;
     if (height === last) return;
     last = height;

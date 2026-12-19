@@ -5,7 +5,7 @@ import { join, resolve } from 'node:path';
 import { root } from './lib.mjs';
 
 const sdk = resolve(process.env.WORK_EXT_SDK ?? join(root, '..', 'work-extension-sdk'));
-const files = ['bridge/bridge.js', 'ui/work-ui.js', 'ui/work-ui.css'];
+const files = ['bridge/bridge.js', 'ui/work-ui.js', 'ui/work-ui.css', 'ui/LICENSE-heroui.txt', 'ui/LICENSE-tailwindcss.txt'];
 
 for (const dir of readdirSync(join(root, 'apps'))) {
   const ui = join(root, 'apps', dir, 'ui');
